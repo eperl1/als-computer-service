@@ -559,20 +559,20 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="space-y-3 rounded-lg border border-slate-200 bg-[#F4F5F7] p-5">
+                <div className="divide-y divide-slate-200 border-y border-slate-200">
                   <a
                     href={BUSINESS.phoneHref}
-                    className="flex items-center gap-3.5 rounded-md border border-slate-200 bg-white p-3.5 transition-colors hover:border-[#0B1F3A]/40"
+                    className="group flex items-center gap-3.5 py-4 transition-colors hover:text-[#1E4068]"
                   >
                     <Phone
-                      className="h-5 w-5 shrink-0 text-[#0B1F3A]"
+                      className="h-4.5 w-4.5 shrink-0 text-[#1E4068]"
                       aria-hidden="true"
                     />
                     <div>
                       <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                         Call Direct
                       </span>
-                      <span className="text-lg font-extrabold text-[#0B1F3A]">
+                      <span className="text-lg font-extrabold text-[#0B1F3A] group-hover:underline">
                         {BUSINESS.phoneDisplay}
                       </span>
                     </div>
@@ -580,29 +580,32 @@ export default function HomePage() {
 
                   <a
                     href={BUSINESS.emailHref}
-                    className="flex items-center gap-3.5 rounded-md border border-slate-200 bg-white p-3.5 transition-colors hover:border-[#0B1F3A]/40"
+                    className="group flex items-center gap-3.5 py-4 transition-colors hover:text-[#1E4068]"
                   >
                     <Mail
-                      className="h-5 w-5 shrink-0 text-[#1E4068]"
+                      className="h-4.5 w-4.5 shrink-0 text-[#1E4068]"
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
                       <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                         Email
                       </span>
-                      <span className="block truncate text-sm font-semibold text-[#0B1F3A]">
+                      <span className="block truncate text-sm font-semibold text-[#0B1F3A] group-hover:underline">
                         {BUSINESS.email}
                       </span>
                     </div>
                   </a>
 
-                  <div className="flex items-start gap-3 px-1 pt-1 text-sm text-slate-600">
+                  <div className="flex items-start gap-3.5 py-4 text-sm text-slate-600">
                     <MapPin
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#1E4068]"
+                      className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#1E4068]"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="font-semibold text-[#0B1F3A]">
+                      <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        Nepean Workshop
+                      </span>
+                      <p className="mt-0.5 font-semibold text-[#0B1F3A]">
                         {BUSINESS.address}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">
