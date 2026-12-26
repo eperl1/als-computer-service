@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { FAQS } from "@/lib/site-config";
 
 export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+    <div className="divide-y divide-[#D6D3CD] border-y border-[#D6D3CD]">
       {FAQS.map((item, idx) => {
         const isOpen = openIndex === idx;
         const panelId = `faq-panel-${idx}`;
@@ -22,17 +21,17 @@ export function FaqAccordion() {
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F4F5F7]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B1F3A] sm:px-6 sm:py-4.5"
+              className="flex w-full items-baseline justify-between gap-6 py-4 text-left transition-colors hover:text-[#0F2942] focus:outline-none focus-visible:underline sm:py-5"
             >
-              <span className="text-[15px] font-semibold text-[#0B1F3A] sm:text-base">
+              <span className="font-serif text-base font-semibold text-[#141413] sm:text-lg">
                 {item.question}
               </span>
-              <ChevronDown
-                className={`h-4.5 w-4.5 shrink-0 text-slate-500 transition-transform duration-200 ${
-                  isOpen ? "rotate-180 text-[#0B1F3A]" : ""
-                }`}
+              <span
                 aria-hidden="true"
-              />
+                className="shrink-0 font-mono text-lg leading-none text-[#141413] select-none"
+              >
+                {isOpen ? "−" : "+"}
+              </span>
             </button>
 
             <div
@@ -40,9 +39,9 @@ export function FaqAccordion() {
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="px-5 pb-5 sm:px-6"
+              className="pb-5 pr-8"
             >
-              <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+              <p className="text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
                 {item.answer}
               </p>
             </div>

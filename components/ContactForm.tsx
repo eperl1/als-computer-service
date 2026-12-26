@@ -1,10 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Mail, Phone, Send, AlertCircle } from "lucide-react";
 import {
   BUSINESS,
-  IS_PREVIEW,
   PREFERRED_OPTIONS,
   SERVICE_TYPES,
 } from "@/lib/site-config";
@@ -17,11 +15,8 @@ interface FormState {
   message: string;
 }
 
-interface FormErrors {
-  name?: string;
-  contact?: string;
-  message?: string;
-}
+type FieldKey = "name" | "contact" | "message";
+type FormErrors = Partial<Record<FieldKey, string>>;
 
 const INITIAL_FORM: FormState = {
   name: "",
@@ -33,52 +28,58 @@ const INITIAL_FORM: FormState = {
 
 export function ContactForm() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
+  const [submittedOnce, setSubmittedOnce] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   function validate(values: FormState): FormErrors {
     const nextErrors: FormErrors = {};
 
     if (!values.name.trim()) {
-      nextErrors.name = "Please enter your name.";
+      nextErrors.name = "Enter your name.";
     }
 
     const trimmedContact = values.contact.trim();
     if (!trimmedContact) {
-      nextErrors.contact = "Please enter a phone number or email address.";
+      nextErrors.contact = "Enter a phone number or email address.";
     } else {
       const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedContact);
       const digitCount = trimmedContact.replace(/\D/g, "").length;
-      const looksLikePhone = digitCount >= 7;
-      if (!looksLikeEmail && !looksLikePhone) {
-        nextErrors.contact = "Please enter a valid phone number or email address.";
+      if (!looksLikeEmail && digitCount < 7) {
+        nextErrors.contact = "Enter a valid 7-or-10-digit phone number or email.";
       }
     }
 
     if (!values.message.trim() || values.message.trim().length < 10) {
       nextErrors.message =
-        "Please briefly describe the issue or equipment (at least 10 characters).";
+        "Briefly describe the printer or computer problem (at least 10 characters).";
     }
 
     return nextErrors;
   }
 
+  const allErrors = validate(form);
+  const visibleErrors: FormErrors = {
+    name: submittedOnce || touched.name ? allErrors.name : undefined,
+    contact: submittedOnce || touched.contact ? allErrors.contact : undefined,
+    message: submittedOnce || touched.message ? allErrors.message : undefined,
+  };
+
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const validationErrors = validate(form);
+    setSubmittedOnce(true);
 
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+    if (Object.keys(allErrors).length > 0) {
       return;
     }
 
-    setErrors({});
     setSubmitted(true);
   }
 
   function handleReset() {
     setForm(INITIAL_FORM);
-    setErrors({});
+    setTouched({});
+    setSubmittedOnce(false);
     setSubmitted(false);
   }
 
@@ -87,167 +88,142 @@ export function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-6 sm:p-7"
+        className="rounded-none border-t-2 border-[#141413] bg-[#F1EFEA] p-6 sm:p-8"
       >
-        <div className="flex items-start gap-3.5">
-          <CheckCircle2
-            className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
-            aria-hidden="true"
-          />
-          <div className="space-y-3">
-            <h3 className="text-lg font-bold text-[#0B1F3A]">
-              {IS_PREVIEW ? "Request Preview Received" : "Service Request Sent"}
-            </h3>
-            {IS_PREVIEW ? (
-              <p className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                <strong className="font-semibold text-[#0B1F3A]">
-                  Preview Mode:
-                </strong>{" "}
-                On the live site, this request goes directly to{" "}
-                <a
-                  href={BUSINESS.emailHref}
-                  className="font-semibold text-[#1E4068] underline decoration-slate-300 underline-offset-2 hover:text-[#0B1F3A]"
-                >
-                  {BUSINESS.email}
-                </a>
-                .
-              </p>
-            ) : (
-              <p className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                Thank you, {form.name}. Your request has been received and we will
-                follow up shortly.
-              </p>
-            )}
+        <h3 className="font-serif text-xl font-semibold text-[#141413]">
+          Service request received
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
+          Thank you, {form.name}. We have your details and will follow up shortly.
+          If you need urgent same-day scheduling, call{" "}
+          <a
+            href={BUSINESS.phoneHref}
+            className="font-semibold tabular-nums text-[#141413] underline underline-offset-4"
+          >
+            {BUSINESS.phoneDisplay}
+          </a>
+          .
+        </p>
 
-            <div className="rounded-md border border-slate-200 bg-white p-4 text-sm text-slate-600">
-              <p className="mb-1.5 font-semibold text-[#0B1F3A]">Request Summary</p>
-              <ul className="space-y-1">
-                <li>
-                  <span className="text-slate-500">Name:</span> {form.name}
-                </li>
-                <li>
-                  <span className="text-slate-500">Contact:</span> {form.contact}
-                </li>
-                <li>
-                  <span className="text-slate-500">Service:</span> {form.serviceType}
-                </li>
-                <li>
-                  <span className="text-slate-500">Preference:</span>{" "}
-                  {form.preferredOption}
-                </li>
-              </ul>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={handleReset}
-                className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
-              >
-                Send Another Request
-              </button>
-              <a
-                href={BUSINESS.phoneHref}
-                className="inline-flex items-center gap-2 rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#163257]"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                Call {BUSINESS.phoneDisplay}
-              </a>
-            </div>
+        <dl className="mt-5 divide-y divide-[#D6D3CD] border-y border-[#D6D3CD] text-sm">
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#57534E]">Contact</dt>
+            <dd className="font-medium text-[#141413]">{form.contact}</dd>
           </div>
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#57534E]">Service</dt>
+            <dd className="font-medium text-[#141413]">{form.serviceType}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#57534E]">Option</dt>
+            <dd className="font-medium text-[#141413]">{form.preferredOption}</dd>
+          </div>
+        </dl>
+
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="rounded-none border border-[#141413] bg-white px-4 py-2.5 text-sm font-semibold text-[#141413] transition-colors hover:bg-[#FAF9F6]"
+          >
+            Send another request
+          </button>
+          <a
+            href={BUSINESS.phoneHref}
+            className="rounded-none bg-[#0F2942] px-4 py-2.5 text-sm font-semibold tabular-nums text-white transition-colors hover:bg-[#173A5C]"
+          >
+            Call {BUSINESS.phoneDisplay}
+          </a>
         </div>
       </div>
     );
   }
 
+  const baseInputClass =
+    "w-full rounded-none border bg-white px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#57534E]/60 transition-colors focus:outline-none focus:ring-1";
+
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="rounded-lg border border-slate-200 bg-white p-6 sm:p-7"
-    >
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {/* Name */}
         <div>
           <label
             htmlFor="contact-name"
-            className="mb-1.5 block text-sm font-semibold text-slate-800"
+            className="mb-1.5 block text-sm font-semibold text-[#141413]"
           >
-            Your Name <span className="text-red-600">*</span>
+            Name <span className="text-[#0F2942]">*</span>
           </label>
           <input
             id="contact-name"
             name="name"
             type="text"
             autoComplete="name"
-            placeholder="e.g. Sarah Tremblay"
+            placeholder="Your full name"
             value={form.name}
-            onChange={(e) => {
-              setForm((prev) => ({ ...prev, name: e.target.value }));
-              if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
-            }}
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20 ${
-              errors.name
-                ? "border-red-400 focus:border-red-500"
-                : "border-slate-300 focus:border-[#0B1F3A]"
+            onChange={(e) =>
+              setForm((prev) => ({ ...prev, name: e.target.value }))
+            }
+            onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
+            aria-invalid={Boolean(visibleErrors.name)}
+            aria-describedby={
+              visibleErrors.name ? "contact-name-error" : undefined
+            }
+            className={`${baseInputClass} ${
+              visibleErrors.name
+                ? "border-red-700 focus:border-red-700 focus:ring-red-700"
+                : "border-[#D6D3CD] focus:border-[#0F2942] focus:ring-[#0F2942]"
             }`}
           />
-          {errors.name && (
+          {visibleErrors.name && (
             <p
               id="contact-name-error"
-              className="mt-1.5 flex items-center gap-1 text-xs font-medium text-red-600"
+              className="mt-1.5 text-xs font-medium text-red-700"
             >
-              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              {errors.name}
+              {visibleErrors.name}
             </p>
           )}
         </div>
 
-        {/* Phone or Email */}
         <div>
           <label
             htmlFor="contact-info"
-            className="mb-1.5 block text-sm font-semibold text-slate-800"
+            className="mb-1.5 block text-sm font-semibold text-[#141413]"
           >
-            Phone or Email <span className="text-red-600">*</span>
+            Phone or Email <span className="text-[#0F2942]">*</span>
           </label>
           <input
             id="contact-info"
             name="contact"
             type="text"
-            placeholder="613-555-0199 or you@example.com"
+            placeholder="613-555-0199 or email"
             value={form.contact}
-            onChange={(e) => {
-              setForm((prev) => ({ ...prev, contact: e.target.value }));
-              if (errors.contact)
-                setErrors((prev) => ({ ...prev, contact: undefined }));
-            }}
-            aria-invalid={Boolean(errors.contact)}
-            aria-describedby={errors.contact ? "contact-info-error" : undefined}
-            className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20 ${
-              errors.contact
-                ? "border-red-400 focus:border-red-500"
-                : "border-slate-300 focus:border-[#0B1F3A]"
+            onChange={(e) =>
+              setForm((prev) => ({ ...prev, contact: e.target.value }))
+            }
+            onBlur={() => setTouched((prev) => ({ ...prev, contact: true }))}
+            aria-invalid={Boolean(visibleErrors.contact)}
+            aria-describedby={
+              visibleErrors.contact ? "contact-info-error" : undefined
+            }
+            className={`${baseInputClass} ${
+              visibleErrors.contact
+                ? "border-red-700 focus:border-red-700 focus:ring-red-700"
+                : "border-[#D6D3CD] focus:border-[#0F2942] focus:ring-[#0F2942]"
             }`}
           />
-          {errors.contact && (
+          {visibleErrors.contact && (
             <p
               id="contact-info-error"
-              className="mt-1.5 flex items-center gap-1 text-xs font-medium text-red-600"
+              className="mt-1.5 text-xs font-medium text-red-700"
             >
-              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              {errors.contact}
+              {visibleErrors.contact}
             </p>
           )}
         </div>
 
-        {/* Service Type */}
         <div>
           <label
             htmlFor="service-type"
-            className="mb-1.5 block text-sm font-semibold text-slate-800"
+            className="mb-1.5 block text-sm font-semibold text-[#141413]"
           >
             Service Type
           </label>
@@ -258,7 +234,7 @@ export function ContactForm() {
             onChange={(e) =>
               setForm((prev) => ({ ...prev, serviceType: e.target.value }))
             }
-            className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20"
+            className={`${baseInputClass} border-[#D6D3CD] focus:border-[#0F2942] focus:ring-[#0F2942]`}
           >
             {SERVICE_TYPES.map((type) => (
               <option key={type} value={type}>
@@ -268,13 +244,12 @@ export function ContactForm() {
           </select>
         </div>
 
-        {/* Preferred Option */}
         <div>
           <label
             htmlFor="preferred-option"
-            className="mb-1.5 block text-sm font-semibold text-slate-800"
+            className="mb-1.5 block text-sm font-semibold text-[#141413]"
           >
-            Preferred Service Option
+            Preferred Option
           </label>
           <select
             id="preferred-option"
@@ -283,7 +258,7 @@ export function ContactForm() {
             onChange={(e) =>
               setForm((prev) => ({ ...prev, preferredOption: e.target.value }))
             }
-            className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20"
+            className={`${baseInputClass} border-[#D6D3CD] focus:border-[#0F2942] focus:ring-[#0F2942]`}
           >
             {PREFERRED_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -294,59 +269,56 @@ export function ContactForm() {
         </div>
       </div>
 
-      {/* Message */}
-      <div className="mt-5">
+      <div>
         <label
           htmlFor="contact-message"
-          className="mb-1.5 block text-sm font-semibold text-slate-800"
+          className="mb-1.5 block text-sm font-semibold text-[#141413]"
         >
-          How can we help? <span className="text-red-600">*</span>
+          Equipment &amp; Problem Details <span className="text-[#0F2942]">*</span>
         </label>
         <textarea
           id="contact-message"
           name="message"
           rows={4}
-          placeholder="Tell us your printer or computer model, the symptoms you are seeing, and your preferred time..."
+          placeholder="Printer or PC make/model, error code or symptoms, and preferred day/time..."
           value={form.message}
-          onChange={(e) => {
-            setForm((prev) => ({ ...prev, message: e.target.value }));
-            if (errors.message)
-              setErrors((prev) => ({ ...prev, message: undefined }));
-          }}
-          aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20 ${
-            errors.message
-              ? "border-red-400 focus:border-red-500"
-              : "border-slate-300 focus:border-[#0B1F3A]"
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, message: e.target.value }))
+          }
+          onBlur={() => setTouched((prev) => ({ ...prev, message: true }))}
+          aria-invalid={Boolean(visibleErrors.message)}
+          aria-describedby={
+            visibleErrors.message ? "contact-message-error" : undefined
+          }
+          className={`${baseInputClass} ${
+            visibleErrors.message
+              ? "border-red-700 focus:border-red-700 focus:ring-red-700"
+              : "border-[#D6D3CD] focus:border-[#0F2942] focus:ring-[#0F2942]"
           }`}
         />
-        {errors.message && (
+        {visibleErrors.message && (
           <p
             id="contact-message-error"
-            className="mt-1.5 flex items-center gap-1 text-xs font-medium text-red-600"
+            className="mt-1.5 text-xs font-medium text-red-700"
           >
-            <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            {errors.message}
+            {visibleErrors.message}
           </p>
         )}
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#163257] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center rounded-none bg-[#0F2942] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#173A5C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] focus-visible:ring-offset-2"
         >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          Request Service Call
+          Send Service Request
         </button>
 
-        <p className="flex items-center gap-1.5 text-xs text-slate-500">
-          <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-          Or email{" "}
+        <p className="text-xs text-[#57534E]">
+          Direct email:{" "}
           <a
             href={BUSINESS.emailHref}
-            className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-[#0B1F3A]"
+            className="font-medium text-[#141413] underline decoration-[#D6D3CD] underline-offset-4 hover:decoration-[#141413]"
           >
             {BUSINESS.email}
           </a>

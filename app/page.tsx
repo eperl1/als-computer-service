@@ -1,287 +1,118 @@
-import {
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  Headphones,
-  Laptop,
-  Mail,
-  MapPin,
-  Package,
-  Phone,
-  Printer,
-  RefreshCw,
-} from "lucide-react";
-import { PreviewBanner } from "@/components/PreviewBanner";
 import { Navbar } from "@/components/Navbar";
+import { WorkbenchPhoto } from "@/components/WorkbenchPhoto";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
-import {
-  BUSINESS,
-  HOW_IT_WORKS_STEPS,
-  RATE_POINTS,
-  SERVICES,
-  TRUST_STATS,
-  type ServiceIconKey,
-} from "@/lib/site-config";
-
-function ServiceIcon({ name }: { name: ServiceIconKey }) {
-  const iconClass = "h-5 w-5 shrink-0 text-[#1E4068]";
-  switch (name) {
-    case "printer":
-      return <Printer className={iconClass} aria-hidden="true" />;
-    case "laptop":
-      return <Laptop className={iconClass} aria-hidden="true" />;
-    case "refresh":
-      return <RefreshCw className={iconClass} aria-hidden="true" />;
-    case "package":
-      return <Package className={iconClass} aria-hidden="true" />;
-    case "mapPin":
-      return <MapPin className={iconClass} aria-hidden="true" />;
-    case "headphones":
-      return <Headphones className={iconClass} aria-hidden="true" />;
-  }
-}
+import { BUSINESS, RATE_POINTS, SERVICES } from "@/lib/site-config";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#0B1F3A]">
-      {/* 1. Top Preview Banner */}
-      <PreviewBanner />
-
-      {/* 2. Sticky Navbar */}
+    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#141413]">
+      {/* 1. Flat Sticky Header */}
       <Navbar />
 
       <main className="flex-1">
-        {/* 3. Hero Section */}
-        <section className="border-b border-slate-200 bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-11 lg:py-12">
-            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-              {/* Left Column: Direct & Grounded */}
+        {/* 2. Hero — Asymmetric 60/40 Split */}
+        <section className="bg-[#FAF9F6]">
+          <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:py-12">
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+              {/* Left 60% (7 cols) */}
               <div className="lg:col-span-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4068]">
-                  Ottawa &amp; Gatineau • Over 30 Years • {BUSINESS.partnerBadge}
-                </p>
-
-                <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl lg:text-[44px] lg:leading-[1.1]">
-                  Computer &amp; Printer Repair in Ottawa
+                <h1 className="font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-[#141413] sm:text-4xl lg:text-[42px]">
+                  Printer and computer repair in Ottawa &amp; Gatineau.
                 </h1>
 
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-[17px]">
-                  Same or next-day on-site, online, and by-appointment Nepean service.
-                  Laser &amp; inkjet printer specialists, honest diagnostics, and
-                  complete Windows rebuilds.
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#57534E] sm:text-[17px]">
+                  Same or next-day on-site visits, remote troubleshooting, and
+                  by-appointment repairs in Nepean. HP Canada Partner with over 30
+                  years of hands-on work on laser printers, inkjets, and Windows PCs.
                 </p>
 
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a
-                    href={BUSINESS.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B1F3A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#163257] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-2 sm:text-[15px]"
-                  >
-                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Call {BUSINESS.phoneDisplay}
-                  </a>
-
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <a
                     href="#contact"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-slate-400 hover:bg-[#F4F5F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-2 sm:text-[15px]"
+                    className="inline-flex items-center justify-center rounded-none bg-[#0F2942] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#173A5C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] focus-visible:ring-offset-2"
                   >
-                    Book a Service Call
-                    <ArrowRight className="h-4 w-4 text-[#1E4068]" aria-hidden="true" />
+                    Request Service
+                  </a>
+
+                  <a
+                    href={BUSINESS.phoneHref}
+                    className="text-sm font-semibold tabular-nums text-[#141413] underline decoration-[#141413]/45 underline-offset-4 transition-colors hover:text-[#0F2942] hover:decoration-[#0F2942] sm:text-[15px]"
+                  >
+                    Call {BUSINESS.phoneDisplay}
                   </a>
                 </div>
 
-                {/* Inline Hours & Location Strip */}
-                <div className="mt-6 flex flex-col gap-2 border-t border-slate-200 pt-4 text-xs text-slate-600 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-1.5 sm:text-[13px]">
-                  <div className="flex items-center gap-2">
-                    <Clock
-                      className="h-3.5 w-3.5 shrink-0 text-[#1E4068]"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <strong className="font-semibold text-[#0B1F3A]">Hours:</strong>{" "}
-                      Mon–Fri 8:30–6 • Sat–Sun 10–6
-                    </span>
+                {/* Single Hairline Divider + Hours & Shop Columns */}
+                <div className="mt-7 grid grid-cols-1 gap-4 border-t border-[#D6D3CD] pt-4 text-sm sm:grid-cols-2 sm:gap-6">
+                  <div>
+                    <p className="font-semibold text-[#141413]">Hours</p>
+                    <p className="mt-1 tabular-nums text-[#57534E]">
+                      Mon–Fri 8:30 AM – 6:00 PM
+                    </p>
+                    <p className="tabular-nums text-[#57534E]">
+                      Sat–Sun 10:00 AM – 6:00 PM
+                    </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <MapPin
-                      className="h-3.5 w-3.5 shrink-0 text-[#1E4068]"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <strong className="font-semibold text-[#0B1F3A]">
-                        13 Whitehill Ave, Nepean
-                      </strong>{" "}
-                      — by appointment
-                    </span>
+
+                  <div>
+                    <p className="font-semibold text-[#141413]">Shop</p>
+                    <p className="mt-1 text-[#57534E]">
+                      13 Whitehill Ave, Nepean — appointment only
+                    </p>
+                    <p className="text-xs text-[#57534E]">
+                      No walk-in retail storefront
+                    </p>
                   </div>
                 </div>
               </div>
 
-              {/* Right Column: Grounded Navy Dispatch Panel */}
+              {/* Right 40% (5 cols) */}
               <div className="lg:col-span-5">
-                <div className="dispatch-grid overflow-hidden rounded-lg border border-[#1A355B] bg-[#0B1F3A] text-white">
-                  <div className="p-5 sm:p-6">
-                    <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
-                          Quick Service Info
-                        </p>
-                        <h2 className="mt-0.5 text-base font-bold text-white">
-                          Ottawa &amp; Nepean Dispatch
-                        </h2>
-                      </div>
-                      <span className="rounded-sm border border-white/20 bg-white/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-200">
-                        {BUSINESS.partnerBadge}
-                      </span>
-                    </div>
-
-                    <dl className="mt-1 divide-y divide-white/10 text-sm">
-                      <div className="py-1">
-                        <a
-                          href={BUSINESS.phoneHref}
-                          className="group -mx-2 flex items-center justify-between gap-4 rounded-sm px-2 py-1.5 transition-colors hover:bg-white/[0.07]"
-                        >
-                          <dt className="flex items-center gap-2 text-slate-300 group-hover:text-white">
-                            <Phone className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-white" aria-hidden="true" />
-                            Direct Phone
-                          </dt>
-                          <dd className="font-bold text-white underline decoration-white/30 underline-offset-4 group-hover:decoration-white">
-                            {BUSINESS.phoneDisplay}
-                          </dd>
-                        </a>
-                      </div>
-
-                      <div className="flex items-center justify-between gap-4 py-2.5">
-                        <dt className="text-slate-300">Service Area</dt>
-                        <dd className="text-right font-medium text-white">
-                          Ottawa, Nepean &amp; Gatineau
-                        </dd>
-                      </div>
-
-                      <div className="flex items-center justify-between gap-4 py-2.5">
-                        <dt className="text-slate-300">Booking</dt>
-                        <dd className="text-right font-medium text-white">
-                          Same or Next-Day
-                        </dd>
-                      </div>
-
-                      <div className="flex items-center justify-between gap-4 py-2.5">
-                        <dt className="text-slate-300">On-Site Calls</dt>
-                        <dd className="text-right font-medium text-white">
-                          1-Hr Min • Most Under 1 Hr
-                        </dd>
-                      </div>
-
-                      <div className="flex items-center justify-between gap-4 py-2.5">
-                        <dt className="text-slate-300">In-Shop Drop-Off</dt>
-                        <dd className="text-right font-medium text-white">
-                          By Appointment Only
-                        </dd>
-                      </div>
-
-                      <div className="pt-1">
-                        <a
-                          href={BUSINESS.emailHref}
-                          className="group -mx-2 flex items-center justify-between gap-4 rounded-sm px-2 py-1.5 transition-colors hover:bg-white/[0.07]"
-                        >
-                          <dt className="flex shrink-0 items-center gap-2 text-slate-300 group-hover:text-white">
-                            <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-white" aria-hidden="true" />
-                            Email
-                          </dt>
-                          <dd className="min-w-0 text-right">
-                            <span className="block truncate font-medium text-slate-200 underline decoration-white/25 underline-offset-4 group-hover:text-white group-hover:decoration-white">
-                              {BUSINESS.email}
-                            </span>
-                          </dd>
-                        </a>
-                      </div>
-                    </dl>
-                  </div>
-
-                  {/* Clean Bottom Strip */}
-                  <div className="flex items-center justify-between border-t border-white/15 bg-black/20 px-5 py-2.5 text-xs font-medium text-slate-300 sm:px-6">
-                    <span>Open 7 Days • Serving Ottawa Since 1995+</span>
-                    <span className="hidden text-[11px] text-slate-400 sm:inline">
-                      Nepean, ON
-                    </span>
-                  </div>
-                </div>
+                <WorkbenchPhoto />
               </div>
             </div>
           </div>
         </section>
 
-        {/* 4. Editorial Trust Strip */}
+        {/* 3. Services — 2-Column Ruled List */}
         <section
-          id="why-us"
-          aria-label="Key credentials"
-          className="scroll-mt-20 border-b border-slate-200 bg-[#F4F5F7]"
+          id="services"
+          className="scroll-mt-20 border-t-2 border-[#141413] bg-[#FAF9F6] py-12 sm:py-16"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="grid grid-cols-2 divide-y divide-slate-200 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-              {TRUST_STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="px-3 py-4 text-center sm:px-5 sm:py-5 lg:text-left"
-                >
-                  <p className="text-sm font-bold tracking-tight text-[#0B1F3A] sm:text-[15px]">
-                    {stat.label}
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-600">{stat.sublabel}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Services Grid (6 Cards) */}
-        <section id="services" className="scroll-mt-20 py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-end">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4068]">
-                  Core Services
-                </p>
-                <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-3xl">
-                  Computer &amp; Printer Repair Done Right
-                </h2>
-              </div>
-              <p className="max-w-md text-sm leading-relaxed text-slate-600">
-                Straightforward diagnostics and lasting repairs for home and office
-                equipment — without upselling.
+            <div className="flex flex-col justify-between gap-2 pb-6 md:flex-row md:items-baseline">
+              <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#141413] sm:text-3xl">
+                Services
+              </h2>
+              <p className="text-sm text-[#57534E] sm:text-base">
+                On-site, online, or by appointment in Nepean.
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 border-t border-[#D6D3CD] md:grid-cols-2 md:gap-x-12">
               {SERVICES.map((service) => (
                 <article
                   key={service.id}
-                  className="group flex flex-col rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-[#0B1F3A]/40 sm:p-6"
+                  className="flex flex-col justify-between border-b border-[#D6D3CD] py-6"
                 >
-                  <div className="flex items-start gap-3">
-                    <div className="mt-0.5">
-                      <ServiceIcon name={service.icon} />
-                    </div>
-                    <h3 className="text-base font-bold tracking-tight text-[#0B1F3A] sm:text-[17px]">
+                  <div>
+                    <h3 className="font-serif text-lg font-semibold text-[#141413] sm:text-[19px]">
                       {service.title}
                     </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
+                      {service.description}
+                    </p>
                   </div>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
-                    {service.description}
-                  </p>
-                  <div className="mt-5 border-t border-slate-100 pt-3.5">
+                  <div className="mt-3">
                     <a
                       href="#contact"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4068] transition-colors hover:text-[#0B1F3A]"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F2942] hover:underline"
                     >
-                      Request this service
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
+                      <span>Book or inquire</span>
+                      <span aria-hidden="true">→</span>
                     </a>
                   </div>
                 </article>
@@ -290,352 +121,225 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. How It Works (3 Steps) */}
-        <section className="border-y border-slate-200 bg-white py-14 sm:py-16">
+        {/* 4. Rates & Service Area — Warm Stone 50/50 Band */}
+        <section
+          id="rates"
+          className="scroll-mt-20 border-t-2 border-[#141413] bg-[#F1EFEA] py-12 sm:py-16"
+        >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4068]">
-                Simple Process
-              </p>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-3xl">
-                How It Works
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                No call centres or confusing service tiers — just direct service with
-                an experienced local technician.
-              </p>
-            </div>
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-14">
+              {/* Left: Plain Ruled Rate Breakdown */}
+              <div>
+                <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#141413] sm:text-3xl">
+                  Rates &amp; Billing
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
+                  Call{" "}
+                  <a
+                    href={BUSINESS.phoneHref}
+                    className="font-semibold tabular-nums text-[#141413] underline decoration-[#141413]/40 underline-offset-4 hover:decoration-[#141413]"
+                  >
+                    {BUSINESS.phoneDisplay}
+                  </a>{" "}
+                  for current hourly rates or a quote on toner and replacement parts.
+                </p>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {HOW_IT_WORKS_STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className="rounded-lg border border-slate-200 bg-[#F4F5F7]/70 p-5 sm:p-6"
-                >
-                  <span className="text-xs font-bold tracking-[0.14em] text-[#1E4068]">
-                    STEP {item.step}
-                  </span>
-                  <h3 className="mt-2 text-base font-bold tracking-tight text-[#0B1F3A] sm:text-lg">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 7. Transparent Rates & Service Area (2-Column Split) */}
-        <section id="rates" className="scroll-mt-20 py-14 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4068]">
-                Rates &amp; Service Area
-              </p>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-3xl">
-                Transparent Rates, Local Ottawa Coverage
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Clear, honest pricing policies with upfront communication before any
-                extra work begins.
-              </p>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-              {/* Left: Rate Structure */}
-              <div className="lg:col-span-6 flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 sm:p-7">
-                <div>
-                  <h3 className="text-lg font-bold tracking-tight text-[#0B1F3A]">
-                    How Our Rates Work
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Call{" "}
-                    <a
-                      href={BUSINESS.phoneHref}
-                      className="font-semibold text-[#0B1F3A] underline decoration-slate-300 underline-offset-2 hover:text-[#1E4068]"
-                    >
-                      {BUSINESS.phoneDisplay}
-                    </a>{" "}
-                    for current hourly rates or a quick toner &amp; parts quote.
-                  </p>
-
-                  <ul className="mt-5 space-y-3.5">
-                    {RATE_POINTS.map((point) => (
-                      <li key={point.title} className="flex items-start gap-3">
-                        <CheckCircle2
-                          className="mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-700"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <p className="text-sm font-semibold text-[#0B1F3A]">
-                            {point.title}
-                          </p>
-                          <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
-                            {point.detail}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 rounded-md border border-slate-200 bg-[#F4F5F7] p-4">
-                  <p className="text-sm text-slate-700">
-                    Need a quick quote for a repair or printer supplies?{" "}
-                    <a
-                      href={BUSINESS.phoneHref}
-                      className="font-semibold text-[#0B1F3A] underline decoration-slate-400 underline-offset-2 hover:text-[#1E4068]"
-                    >
-                      Call {BUSINESS.phoneDisplay}
-                    </a>{" "}
-                    or{" "}
-                    <a
-                      href="#contact"
-                      className="font-semibold text-[#0B1F3A] underline decoration-slate-400 underline-offset-2 hover:text-[#1E4068]"
-                    >
-                      send a request below
-                    </a>
-                    .
-                  </p>
-                </div>
+                <dl className="mt-6 divide-y divide-[#D6D3CD] border-y border-[#D6D3CD]">
+                  {RATE_POINTS.map((point) => (
+                    <div key={point.title} className="py-4">
+                      <dt className="font-serif text-base font-semibold text-[#141413]">
+                        {point.title}
+                      </dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-[#57534E]">
+                        {point.detail}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
 
-              {/* Right: Hours, Nepean Location & Map */}
-              <div className="lg:col-span-6 flex flex-col gap-5 rounded-lg border border-slate-200 bg-white p-6 sm:p-7">
-                <div>
-                  <h3 className="text-lg font-bold tracking-tight text-[#0B1F3A]">
-                    Hours &amp; Nepean Location
-                  </h3>
+              {/* Right: Hours, Address & Map */}
+              <div>
+                <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#141413] sm:text-3xl">
+                  Hours, Address &amp; Map
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
+                  Service area covers Ottawa, Nepean, and Gatineau, with out-of-town
+                  calls available.
+                </p>
 
-                  <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {/* Hours */}
-                    <div className="rounded-md border border-slate-200 bg-[#F4F5F7] p-4">
-                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                        <Clock className="h-3.5 w-3.5 text-[#1E4068]" aria-hidden="true" />
-                        Service Hours
-                      </div>
-                      <dl className="mt-2.5 space-y-2 text-sm">
-                        {BUSINESS.hours.map((row) => (
-                          <div key={row.days}>
-                            <dt className="font-semibold text-[#0B1F3A]">{row.days}</dt>
-                            <dd className="text-slate-600">{row.time}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-
-                    {/* Direct Contact */}
-                    <div className="rounded-md border border-slate-200 bg-[#F4F5F7] p-4">
-                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                        <Phone className="h-3.5 w-3.5 text-[#1E4068]" aria-hidden="true" />
-                        Direct Contact
-                      </div>
-                      <div className="mt-2.5 space-y-2 text-sm">
-                        <p>
-                          <a
-                            href={BUSINESS.phoneHref}
-                            className="font-bold text-[#0B1F3A] hover:underline"
-                          >
-                            {BUSINESS.phoneDisplay}
-                          </a>
-                        </p>
-                        <p className="flex items-center gap-1.5">
-                          <Mail
-                            className="h-3.5 w-3.5 shrink-0 text-slate-400"
-                            aria-hidden="true"
-                          />
-                          <a
-                            href={BUSINESS.emailHref}
-                            className="break-all text-slate-700 hover:text-[#0B1F3A] hover:underline"
-                          >
-                            {BUSINESS.email}
-                          </a>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Address & Appointment-only Warning */}
-                  <div className="mt-4 rounded-md border border-amber-200 bg-amber-50/80 p-4">
-                    <div className="flex items-start gap-2.5">
-                      <MapPin
-                        className="mt-0.5 h-4 w-4 shrink-0 text-amber-800"
-                        aria-hidden="true"
-                      />
-                      <div className="text-sm">
-                        <p className="font-semibold text-[#0B1F3A]">
-                          {BUSINESS.address}
-                        </p>
-                        <p className="mt-0.5 font-medium text-amber-950">
-                          {BUSINESS.appointmentNote}.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Embedded Google Map */}
-                <div className="overflow-hidden rounded-md border border-slate-200 bg-slate-100">
+                <div className="mt-6 rounded-none border border-[#D6D3CD] bg-[#E5E2DC]">
                   <iframe
-                    title="ALS Computer Service Nepean Location Map"
+                    title="ALS Computer Service — 13 Whitehill Ave, Nepean, ON K2G 3A9"
                     src={BUSINESS.googleMapsEmbedUrl}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    className="h-56 w-full border-0 sm:h-64"
+                    className="block h-64 w-full border-0"
                   />
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* 8. Customer Reviews Section (Honest, no fabricated quotes/stars) */}
-        <section className="border-y border-slate-200 bg-white py-12 sm:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col items-start justify-between gap-6 rounded-lg border border-slate-200 bg-[#F4F5F7] p-6 sm:p-8 lg:flex-row lg:items-center">
-              <div className="max-w-2xl space-y-1.5">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4068]">
-                  Verified Local Reputation
+                <div className="mt-5 grid grid-cols-1 gap-5 border-t border-[#D6D3CD] pt-5 text-sm sm:grid-cols-2">
+                  <div>
+                    <p className="font-semibold text-[#141413]">Service Hours</p>
+                    <dl className="mt-1.5 space-y-1 tabular-nums text-[#57534E]">
+                      {BUSINESS.hours.map((row) => (
+                        <div key={row.days}>
+                          <dt className="inline font-medium text-[#141413]">
+                            {row.days}:
+                          </dt>{" "}
+                          <dd className="inline">{row.time}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+
+                  <div className="space-y-1">
+                    <p className="font-semibold text-[#141413]">Nepean Address</p>
+                    <p className="text-[#57534E]">{BUSINESS.address}</p>
+                    <p className="pt-1">
+                      <a
+                        href={BUSINESS.phoneHref}
+                        className="font-semibold tabular-nums text-[#141413] underline decoration-[#141413]/40 underline-offset-4 hover:decoration-[#141413]"
+                      >
+                        {BUSINESS.phoneDisplay}
+                      </a>
+                    </p>
+                    <p>
+                      <a
+                        href={BUSINESS.emailHref}
+                        className="break-all text-[#57534E] underline decoration-[#D6D3CD] underline-offset-4 hover:text-[#141413] hover:decoration-[#141413]"
+                      >
+                        {BUSINESS.email}
+                      </a>
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-5 border-t border-[#D6D3CD] pt-3.5 text-sm font-semibold text-[#141413]">
+                  {BUSINESS.appointmentNote}
                 </p>
-                <h2 className="text-xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-2xl">
-                  Read Our Verified Google Reviews
-                </h2>
-                <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                  Serving Ottawa, Nepean, and Gatineau homes and businesses for over
-                  30 years. View real, unedited feedback directly from our customers
-                  on Google.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-3 shrink-0">
-                <a
-                  href={BUSINESS.googleReviewsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#0B1F3A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#163257]"
-                >
-                  View Google Reviews
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={BUSINESS.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-slate-50"
-                >
-                  Open in Google Maps
-                  <ExternalLink className="h-4 w-4 text-slate-500" aria-hidden="true" />
-                </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 9. Interactive FAQ Accordion */}
-        <section id="faq" className="scroll-mt-20 py-14 sm:py-16">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4068]">
-                Common Questions
-              </p>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-3xl">
-                Frequently Asked Questions
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                Quick answers about scheduling, on-site visits, Nepean drop-offs, and
-                printer supplies.
-              </p>
-            </div>
-
-            <div className="mt-7">
-              <FaqAccordion />
-            </div>
-          </div>
-        </section>
-
-        {/* 10. Service Request Form (#contact) */}
+        {/* 5. Google Reviews & FAQ — Asymmetric 35/65 Split */}
         <section
-          id="contact"
-          className="scroll-mt-20 border-t border-slate-200 bg-white py-14 sm:py-16"
+          id="faq"
+          className="scroll-mt-20 border-t-2 border-[#141413] bg-[#FAF9F6] py-12 sm:py-16"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              {/* Left Info Column */}
-              <div className="lg:col-span-5 space-y-5">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Left ~35% (4 cols): Honest Google Reviews Block */}
+              <div className="lg:col-span-4">
+                <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#141413] sm:text-3xl">
+                  Google Reviews
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
+                  ALS Computer Service has repaired printers and PCs for Ottawa,
+                  Nepean, and Gatineau homes and offices for more than 30 years.
+                  Read verified customer reviews directly on Google.
+                </p>
+
+                <div className="mt-5 flex flex-col items-start gap-2.5 text-sm font-semibold">
+                  <a
+                    href={BUSINESS.googleReviewsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#0F2942] underline decoration-[#0F2942]/40 underline-offset-4 hover:decoration-[#0F2942]"
+                  >
+                    View reviews on Google →
+                  </a>
+                  <a
+                    href={BUSINESS.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#141413] underline decoration-[#141413]/40 underline-offset-4 hover:decoration-[#141413]"
+                  >
+                    Open 13 Whitehill Ave in Google Maps →
+                  </a>
+                </div>
+              </div>
+
+              {/* Right ~65% (8 cols): Minimal Ruled FAQ Accordion */}
+              <div className="lg:col-span-8">
+                <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#141413] sm:text-3xl">
+                  Frequently Asked Questions
+                </h2>
+                <div className="mt-6">
+                  <FaqAccordion />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Contact / Service Request — Asymmetric 35/65 Split */}
+        <section
+          id="contact"
+          className="scroll-mt-20 border-t-2 border-[#141413] bg-[#FAF9F6] py-12 sm:py-16"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Left ~35% (4 cols) */}
+              <div className="space-y-6 lg:col-span-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4068]">
-                    Book a Service Call
-                  </p>
-                  <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-3xl">
-                    Request Service or a Fast Quote
+                  <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#141413] sm:text-3xl">
+                    Contact
                   </h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-                    Tell us what is going on with your computer or printer. For urgent
-                    same-day availability, calling us directly is always fastest.
+                  <p className="mt-3 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
+                    Calling is fastest if you need a same-day visit. You can also
+                    send your printer or computer details using this form.
                   </p>
                 </div>
 
-                <div className="divide-y divide-slate-200 border-y border-slate-200">
-                  <a
-                    href={BUSINESS.phoneHref}
-                    className="group flex items-center gap-3.5 py-4 transition-colors hover:text-[#1E4068]"
-                  >
-                    <Phone
-                      className="h-4.5 w-4.5 shrink-0 text-[#1E4068]"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                        Call Direct
-                      </span>
-                      <span className="text-lg font-extrabold text-[#0B1F3A] group-hover:underline">
-                        {BUSINESS.phoneDisplay}
-                      </span>
-                    </div>
-                  </a>
+                <div className="divide-y divide-[#D6D3CD] border-y border-[#D6D3CD] text-sm">
+                  <div className="py-4">
+                    <p className="text-xs font-medium text-[#57534E]">Phone</p>
+                    <a
+                      href={BUSINESS.phoneHref}
+                      className="mt-1 inline-block font-serif text-2xl font-semibold tabular-nums text-[#141413] underline decoration-[#D6D3CD] underline-offset-4 hover:text-[#0F2942] hover:decoration-[#0F2942] sm:text-[28px]"
+                    >
+                      {BUSINESS.phoneDisplay}
+                    </a>
+                  </div>
 
-                  <a
-                    href={BUSINESS.emailHref}
-                    className="group flex items-center gap-3.5 py-4 transition-colors hover:text-[#1E4068]"
-                  >
-                    <Mail
-                      className="h-4.5 w-4.5 shrink-0 text-[#1E4068]"
-                      aria-hidden="true"
-                    />
-                    <div className="min-w-0">
-                      <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                        Email
-                      </span>
-                      <span className="block truncate text-sm font-semibold text-[#0B1F3A] group-hover:underline">
-                        {BUSINESS.email}
-                      </span>
-                    </div>
-                  </a>
+                  <div className="py-4">
+                    <p className="text-xs font-medium text-[#57534E]">Email</p>
+                    <a
+                      href={BUSINESS.emailHref}
+                      className="mt-1 inline-block break-all font-medium text-[#141413] underline decoration-[#D6D3CD] underline-offset-4 hover:text-[#0F2942] hover:decoration-[#0F2942]"
+                    >
+                      {BUSINESS.email}
+                    </a>
+                  </div>
 
-                  <div className="flex items-start gap-3.5 py-4 text-sm text-slate-600">
-                    <MapPin
-                      className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#1E4068]"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                        Nepean Workshop
-                      </span>
-                      <p className="mt-0.5 font-semibold text-[#0B1F3A]">
-                        {BUSINESS.address}
+                  <div className="py-4">
+                    <p className="text-xs font-medium text-[#57534E]">
+                      Nepean Workshop
+                    </p>
+                    <p className="mt-1 font-medium text-[#141413]">
+                      {BUSINESS.address}
+                    </p>
+                    <p className="mt-1 text-xs text-[#57534E]">
+                      {BUSINESS.appointmentNote}
+                    </p>
+                  </div>
+
+                  <div className="py-4 tabular-nums">
+                    <p className="text-xs font-medium text-[#57534E]">Hours</p>
+                    {BUSINESS.hours.map((row) => (
+                      <p key={row.days} className="mt-1 text-[#141413]">
+                        <span className="font-medium">{row.shortDays}:</span>{" "}
+                        <span className="text-[#57534E]">{row.time}</span>
                       </p>
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        {BUSINESS.appointmentNote}
-                      </p>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>
 
-              {/* Right Form Column */}
-              <div className="lg:col-span-7">
+              {/* Right ~65% (8 cols): Flat Form Directly on #FAF9F6 */}
+              <div className="lg:col-span-8">
                 <ContactForm />
               </div>
             </div>
@@ -643,10 +347,10 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* 11. Clean Footer */}
+      {/* 7. Footer */}
       <Footer />
 
-      {/* Mobile Sticky Bottom Action Bar */}
+      {/* 8. Mobile Sticky Bottom Bar */}
       <MobileActionBar />
     </div>
   );

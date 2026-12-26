@@ -1,131 +1,87 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS, NAV_LINKS } from "@/lib/site-config";
 import { CopyrightYear } from "@/components/CopyrightYear";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-[#0B1F3A] text-slate-300 pb-24 md:pb-12">
+    <footer className="bg-[#0F2942] pb-24 text-[#F1EFEA] md:pb-12">
       <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          {/* Brand & Summary */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-11 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white/10 text-sm font-extrabold tracking-wide text-white">
-                {BUSINESS.shortMark}
-              </span>
-              <div>
-                <p className="text-base font-bold text-white">{BUSINESS.name}</p>
-                <p className="text-xs font-medium text-slate-300">
-                  {BUSINESS.partnerBadge}
-                </p>
-              </div>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-400">
-              {BUSINESS.tagline}. Reliable on-site, online, and by-appointment
-              computer and laser/inkjet printer repair.
+          {/* Column 1: Wordmark & Credentials */}
+          <div className="space-y-3 md:col-span-5">
+            <p className="font-serif text-xl font-semibold text-white">
+              {BUSINESS.name}
+            </p>
+            <p className="max-w-sm text-sm leading-relaxed text-[#F1EFEA]/80">
+              Serving the Ottawa &amp; Gatineau area for over 30 years. On-site,
+              remote, and by-appointment printer and computer repair.
+            </p>
+            <p className="pt-1 text-sm font-semibold text-white">
+              {BUSINESS.partnerBadge}
             </p>
           </div>
 
-          {/* Contact & Location */}
-          <div className="md:col-span-4 space-y-3 text-sm">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Contact &amp; Location
-            </h2>
-            <ul className="space-y-2.5">
-              <li className="flex items-start gap-2.5">
-                <Phone
-                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
-                  aria-hidden="true"
-                />
+          {/* Column 2: Contact, Address & Hours */}
+          <div className="space-y-4 text-sm md:col-span-4">
+            <div className="space-y-1.5">
+              <p>
                 <a
                   href={BUSINESS.phoneHref}
-                  className="font-semibold text-white transition-colors hover:text-slate-200"
+                  className="font-semibold tabular-nums text-white underline decoration-white/30 underline-offset-4 hover:decoration-white"
                 >
                   {BUSINESS.phoneDisplay}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Mail
-                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
-                  aria-hidden="true"
-                />
+              </p>
+              <p>
                 <a
                   href={BUSINESS.emailHref}
-                  className="break-all transition-colors hover:text-white"
+                  className="break-all text-[#F1EFEA]/85 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white"
                 >
                   {BUSINESS.email}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="text-slate-200">{BUSINESS.address}</p>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    {BUSINESS.appointmentNote}
-                  </p>
-                </div>
-              </li>
-            </ul>
+              </p>
+            </div>
+
+            <div className="space-y-1 text-[#F1EFEA]/80">
+              <p className="text-white">{BUSINESS.address}</p>
+              <p className="text-xs text-[#F1EFEA]/70">
+                {BUSINESS.appointmentNote}
+              </p>
+            </div>
+
+            <div className="space-y-1 pt-1 tabular-nums text-xs text-[#F1EFEA]/80">
+              {BUSINESS.hours.map((row) => (
+                <p key={row.days}>
+                  <span className="text-white">{row.days}:</span> {row.time}
+                </p>
+              ))}
+            </div>
           </div>
 
-          {/* Hours & Quick Links */}
-          <div className="md:col-span-3 space-y-5 text-sm">
-            <div className="space-y-2.5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Service Hours
-              </h2>
-              <ul className="space-y-1.5">
-                {BUSINESS.hours.map((row) => (
-                  <li key={row.days} className="flex items-start gap-2">
-                    <Clock
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <span className="block text-slate-200">{row.days}</span>
-                      <span className="text-xs text-slate-400">{row.time}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="space-y-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Quick Links
-              </h2>
-              <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="text-slate-300 transition-colors hover:text-white"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-                <li>
+          {/* Column 3: Quick Links */}
+          <div className="space-y-2.5 text-sm md:col-span-3">
+            <p className="font-serif text-base font-semibold text-white">
+              Sections
+            </p>
+            <ul className="space-y-2">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
                   <a
-                    href="#faq"
-                    className="text-slate-300 transition-colors hover:text-white"
+                    href={link.href}
+                    className="text-[#F1EFEA]/80 transition-colors hover:text-white hover:underline"
                   >
-                    FAQ
+                    {link.label}
                   </a>
                 </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/15 pt-6 text-xs text-[#F1EFEA]/70 sm:flex-row sm:items-center">
+          <p className="tabular-nums">
             &copy; <CopyrightYear /> {BUSINESS.name}. All rights reserved.
           </p>
-          <p>Ottawa &amp; Gatineau Computer &amp; Printer Repair</p>
+          <p>Nepean &amp; Greater Ottawa, Ontario</p>
         </div>
       </div>
     </footer>

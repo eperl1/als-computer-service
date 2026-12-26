@@ -2,18 +2,25 @@ export const IS_PREVIEW = false;
 
 export const BUSINESS = {
   name: "ALS Computer Service",
-  shortMark: "ALS",
-  tagline: "Serving the greater Ottawa & Gatineau area for over 30 years",
+  credentials:
+    "Serving the Ottawa & Gatineau area for over 30 years • HP Canada Partner",
   partnerBadge: "HP Canada Partner",
   phoneDisplay: "613-224-3591",
   phoneHref: "tel:6132243591",
   email: "info@alscomputerservice.ca",
   emailHref: "mailto:info@alscomputerservice.ca",
   address: "13 Whitehill Ave, Nepean, ON K2G 3A9",
-  appointmentNote: "In-shop service is by appointment only — no retail storefront",
+  shortAddress: "13 Whitehill Ave, Nepean",
+  appointmentNote:
+    "In-shop service is by appointment only — no retail storefront.",
+  heroImageUrl:
+    "https://images.unsplash.com/photo-1721333090143-8bfc7007ed97?auto=format&fit=crop&w=1200&q=85",
+  heroImageAlt:
+    "Technician installing an internal solid-state drive on a computer workbench with a precision screwdriver",
+  heroCaption: "Nepean, ON — Serving Ottawa & Gatineau for 30+ years.",
   hours: [
-    { days: "Monday – Friday", time: "8:30 AM – 6:00 PM" },
-    { days: "Saturday – Sunday", time: "10:00 AM – 6:00 PM" },
+    { days: "Monday – Friday", shortDays: "Mon–Fri", time: "8:30 AM – 6:00 PM" },
+    { days: "Saturday – Sunday", shortDays: "Sat–Sun", time: "10:00 AM – 6:00 PM" },
   ],
   googleReviewsUrl:
     "https://www.google.com/search?q=ALS+Computer+Service+Nepean+Ottawa+reviews",
@@ -25,150 +32,77 @@ export const BUSINESS = {
 
 export const NAV_LINKS = [
   { label: "Services", href: "#services" },
-  { label: "Rates", href: "#rates" },
-  { label: "Why Us", href: "#why-us" },
+  { label: "Rates & Area", href: "#rates" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
-export const HERO_PROMISES = [
-  {
-    title: "Same or Next-Day Service",
-    description: "Fast scheduling for homes and offices across Ottawa & Gatineau.",
-  },
-  {
-    title: "Most Calls Under 1 Hour",
-    description: "Experienced diagnostics that solve common issues on the first visit.",
-  },
-  {
-    title: "HP Canada Partner",
-    description: "Specialized expertise in HP and major-brand laser and inkjet printers.",
-  },
-  {
-    title: "No Surprises / Upfront Estimates",
-    description: "Clear communication before any extended repair work begins.",
-  },
-] as const;
-
-export const TRUST_STATS = [
-  { label: "30+ Years", sublabel: "Local Experience" },
-  { label: "Same / Next-Day", sublabel: "Availability" },
-  { label: "Ottawa & Gatineau", sublabel: "Coverage" },
-  { label: "HP Canada", sublabel: "Partner" },
-] as const;
-
-export type ServiceIconKey =
-  | "printer"
-  | "laptop"
-  | "refresh"
-  | "package"
-  | "mapPin"
-  | "headphones";
-
-export const SERVICES: ReadonlyArray<{
-  id: string;
-  title: string;
-  description: string;
-  icon: ServiceIconKey;
-  serviceOption: string;
-}> = [
+export const SERVICES = [
   {
     id: "printer-repair",
     title: "Laser & Inkjet Printer Repair",
     description:
-      "Specialized troubleshooting for paper jams, worn rollers, printhead and fuser issues, and preventative home or office maintenance.",
-    icon: "printer",
-    serviceOption: "Printer Repair",
+      "Paper jams, worn pickup rollers, fuser assemblies, printhead faults, and routine maintenance for home and office printers.",
   },
   {
     id: "computer-repair",
     title: "Computer Repair & Diagnostics",
     description:
-      "Thorough hardware and software diagnostics for slow startups, failing drives, crashes, and virus or malware removal — with honest advice before work begins.",
-    icon: "laptop",
-    serviceOption: "Computer Repair / Diagnostic",
+      "Troubleshooting hardware failures, slow boot times, failing drives, crashes, and virus or malware cleanup. You get a clear diagnosis before repair work starts.",
   },
   {
     id: "windows-rebuilds",
     title: "Complete Windows Rebuilds",
     description:
-      "Clean Windows operating system reinstalls with proper driver setup, security updates, data-care guidance, and system optimization.",
-    icon: "refresh",
-    serviceOption: "Windows Rebuild",
+      "Clean Windows installations with proper hardware drivers, system updates, practical data-backup advice, and startup cleanup.",
   },
   {
     id: "printer-supplies",
     title: "Printer Supplies & Toner",
     description:
-      "Competitive pricing on genuine and reliable ink, toner cartridges, and replacement printer supplies. Call for a fast, no-obligation quote.",
-    icon: "package",
-    serviceOption: "Toner / Supplies Quote",
+      "Competitive pricing on ink, toner cartridges, and replacement printer parts. Call with your printer model number for a quick quote.",
   },
   {
     id: "onsite-service",
     title: "On-Site Home & Office Service",
     description:
-      "Convenient same or next-day on-site visits across the greater Ottawa and Gatineau area. Out-of-town calls are also available with a travel fee.",
-    icon: "mapPin",
-    serviceOption: "Computer Repair / Diagnostic",
+      "Same or next-day service calls across Ottawa, Nepean, and Gatineau. Out-of-town calls are also available with a travel charge.",
   },
   {
     id: "online-inshop",
     title: "Online & In-Shop Support",
     description:
-      "Save with reduced rates for remote online troubleshooting or scheduled drop-off repairs at our Nepean workshop (by appointment only).",
-    icon: "headphones",
-    serviceOption: "Other",
-  },
-];
-
-export const HOW_IT_WORKS_STEPS = [
-  {
-    step: "01",
-    title: "Call or Send a Request",
-    description:
-      "Call 613-224-3591 or send a quick request online. Tell us your computer or printer issue and whether you prefer on-site, remote, or in-shop service.",
-  },
-  {
-    step: "02",
-    title: "Honest Upfront Estimate",
-    description:
-      "We diagnose the problem clearly and let you know what it takes. Most calls finish within the first hour — and if extra time is needed, you are always informed upfront.",
-  },
-  {
-    step: "03",
-    title: "Fast On-Site, Online, or In-Shop Fix",
-    description:
-      "Get back up and running quickly with dependable repairs backed by over 30 years of local Ottawa & Gatineau experience.",
+      "Reduced rates for remote troubleshooting sessions and scheduled drop-off repairs at 13 Whitehill Ave in Nepean (appointment only).",
   },
 ] as const;
 
 export const RATE_POINTS = [
   {
-    title: "Hourly On-Site Rate (Monday to Friday)",
-    detail: "Standard weekday on-site service with a 1-hour minimum.",
+    title: "Weekday on-site rate (Monday – Friday)",
+    detail: "Hourly on-site rate with a 1-hour minimum.",
   },
   {
-    title: "Evening & Weekend Appointments",
-    detail: "Flexible evening and weekend availability (1-hour minimum).",
+    title: "Evening & weekend appointments",
+    detail: "Available Saturday, Sunday, and weekday evenings with a 1-hour minimum.",
   },
   {
-    title: "Most Calls Completed Within the First Hour",
-    detail: "Over 30 years of hands-on experience means faster troubleshooting.",
+    title: "Most calls finished within the first hour",
+    detail: "The majority of on-site printer and computer calls take an hour or less.",
   },
   {
-    title: "Upfront Estimates for Longer Repairs",
+    title: "Upfront estimate if extra time is needed",
     detail:
-      "If a repair requires additional time, you are always notified upfront with an estimated repair time charge before proceeding.",
+      "If a job will take longer than an hour, you are notified upfront with an estimated repair charge before work continues.",
   },
   {
-    title: "Reduced Rates for Online & In-Shop Support",
+    title: "Reduced rates for online & in-shop work",
     detail:
-      "Lower rates are available for remote online assistance and by-appointment Nepean drop-offs.",
+      "Lower rates apply to remote online support and by-appointment drop-offs at our Nepean shop.",
   },
   {
-    title: "Out-of-Town Travel Notice",
+    title: "Out-of-town travel",
     detail:
-      "Serving greater Ottawa & Gatineau; travel charges apply for out-of-town calls.",
+      "Standard service covers greater Ottawa and Gatineau. Travel charges apply to out-of-town calls.",
   },
 ] as const;
 
@@ -176,27 +110,27 @@ export const FAQS = [
   {
     question: "Do you come to my home or office?",
     answer:
-      "Yes. ALS Computer Service provides on-site computer and printer repair for both residential homes and commercial offices across the greater Ottawa and Gatineau area. Out-of-town visits can also be arranged with an applicable travel charge.",
+      "Yes. We make on-site service calls to homes and offices across Ottawa, Nepean, and Gatineau. Out-of-town visits can also be booked with a travel charge.",
   },
   {
-    question: "How fast can you book a repair?",
+    question: "How fast can I book a repair?",
     answer:
-      "We offer same-day or next-day service in most cases, including evening and weekend appointments. Call 613-224-3591 for the fastest scheduling.",
+      "Same-day or next-day appointments are available in most cases, including evenings and weekends. Calling 613-224-3591 is the quickest way to book.",
   },
   {
     question: "Can I drop off my computer or printer without an appointment?",
     answer:
-      "No — our Nepean location (13 Whitehill Ave) is not a walk-in retail storefront. In-shop service is strictly by appointment only so we can dedicate time to your equipment and offer reduced in-shop rates. Please call or message us first to book a drop-off time.",
+      "No. 13 Whitehill Ave in Nepean is a working repair shop, not a walk-in retail storefront. All drop-offs are by appointment only — please call or send a request first to set a time.",
   },
   {
     question: "Do you sell toner and printer supplies?",
     answer:
-      "Yes. We supply ink, toner cartridges, and replacement printer parts at competitive prices. Give us a call with your printer model number for a fast quote.",
+      "Yes. We supply ink, toner cartridges, and replacement printer parts at competitive prices. Call 613-224-3591 with your printer model for a quote.",
   },
   {
     question: "What happens if a repair takes longer than an hour?",
     answer:
-      "Most service calls are resolved within the first hour. If your computer or printer requires additional diagnostic or repair time, we always notify you upfront with an estimated repair time charge so there are never any surprises.",
+      "Most calls are wrapped up within the first hour. If a repair needs more bench or on-site time, you are told upfront and given an estimated repair time charge before we continue.",
   },
 ] as const;
 

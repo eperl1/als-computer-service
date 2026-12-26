@@ -8,12 +8,19 @@ import type { NextConfig } from "next";
 const isStaticExport = process.env.STATIC_EXPORT === "true";
 
 const nextConfig: NextConfig = {
+  images: {
+    ...(isStaticExport ? { unoptimized: true } : {}),
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
+    ],
+  },
   ...(isStaticExport
     ? {
         output: "export",
-        images: {
-          unoptimized: true,
-        },
       }
     : {
         cacheComponents: true,

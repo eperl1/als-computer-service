@@ -1,31 +1,39 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Serif, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const ibmPlexSerif = IBM_Plex_Serif({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["500", "600", "700"],
+  variable: "--font-plex-serif",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "ALS Computer Service | Computer & Printer Repair in Ottawa & Nepean",
+  title: "ALS Computer Service | Printer & Computer Repair in Ottawa & Nepean",
   description:
-    "Fast, honest computer and laser/inkjet printer repair in Ottawa, Nepean, and Gatineau. Over 30 years of local experience, HP Canada Partner, same or next-day on-site, remote, and by-appointment in-shop service. Call 613-224-3591.",
+    "Laser and inkjet printer repair, computer diagnostics, Windows rebuilds, and toner supplies in Ottawa, Nepean, and Gatineau. Over 30 years in business. HP Canada Partner. Call 613-224-3591.",
   keywords: [
     "ALS Computer Service",
+    "Ottawa printer repair",
     "Ottawa computer repair",
     "Nepean computer repair",
-    "Ottawa printer repair",
     "laser printer repair Ottawa",
     "HP Canada Partner Ottawa",
     "Windows rebuild Ottawa",
     "printer toner Ottawa",
   ],
   openGraph: {
-    title: "ALS Computer Service | Fast, Honest Computer & Printer Repair in Ottawa",
+    title: "ALS Computer Service — Printer & Computer Repair in Ottawa",
     description:
-      "Serving the greater Ottawa & Gatineau area for over 30 years. HP Canada Partner. Same or next-day on-site, online, and by-appointment Nepean service.",
+      "Serving the Ottawa & Gatineau area for over 30 years. HP Canada Partner. On-site, online, and by-appointment Nepean service.",
     type: "website",
     locale: "en_CA",
   },
@@ -33,8 +41,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth antialiased`}>
-      <body className="min-h-screen bg-[#F4F5F7] text-[#0B1F3A] selection:bg-slate-200 selection:text-[#0B1F3A]">
+    <html
+      lang="en"
+      className={`${ibmPlexSerif.variable} ${dmSans.variable} scroll-smooth antialiased`}
+    >
+      <body className="min-h-screen bg-[#FAF9F6] font-sans text-[#141413] selection:bg-[#0F2942] selection:text-white">
         {children}
       </body>
     </html>
