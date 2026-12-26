@@ -96,27 +96,26 @@ export default function HomePage() {
               {SERVICES.map((service) => (
                 <article
                   key={service.id}
-                  className="flex flex-col justify-between border-b border-[#D6D3CD] py-6"
+                  className="border-b border-[#D6D3CD] py-5"
                 >
-                  <div>
-                    <h3 className="font-serif text-lg font-semibold text-[#141413] sm:text-[19px]">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
-                      {service.description}
-                    </p>
-                  </div>
-                  <div className="mt-3">
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F2942] hover:underline"
-                    >
-                      <span>Book or inquire</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
+                  <h3 className="font-serif text-lg font-semibold text-[#141413] sm:text-[19px]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#57534E] sm:text-[15px]">
+                    {service.description}
+                  </p>
                 </article>
               ))}
+            </div>
+
+            <div className="mt-6">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F2942] underline decoration-[#0F2942]/40 underline-offset-4 transition-colors hover:decoration-[#0F2942] sm:text-[15px]"
+              >
+                <span>Request service or a toner quote</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </section>

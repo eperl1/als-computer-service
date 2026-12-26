@@ -42,37 +42,37 @@ export const SERVICES = [
     id: "printer-repair",
     title: "Laser & Inkjet Printer Repair",
     description:
-      "Paper jams, worn pickup rollers, fuser assemblies, printhead faults, and routine maintenance for home and office printers.",
+      "Paper jams, worn rollers, fusers, printheads, and maintenance for home and office printers.",
   },
   {
     id: "computer-repair",
     title: "Computer Repair & Diagnostics",
     description:
-      "Troubleshooting hardware failures, slow boot times, failing drives, crashes, and virus or malware cleanup. You get a clear diagnosis before repair work starts.",
+      "Hardware faults, slow startups, failing drives, and malware removal — diagnosed before work begins.",
   },
   {
     id: "windows-rebuilds",
     title: "Complete Windows Rebuilds",
     description:
-      "Clean Windows installations with proper hardware drivers, system updates, practical data-backup advice, and startup cleanup.",
+      "Clean Windows reinstalls with proper drivers, updates, data-care guidance, and startup cleanup.",
   },
   {
     id: "printer-supplies",
     title: "Printer Supplies & Toner",
     description:
-      "Competitive pricing on ink, toner cartridges, and replacement printer parts. Call with your printer model number for a quick quote.",
+      "Competitive pricing on ink, toner cartridges, and replacement parts. Call for a fast quote.",
   },
   {
     id: "onsite-service",
     title: "On-Site Home & Office Service",
     description:
-      "Same or next-day service calls across Ottawa, Nepean, and Gatineau. Out-of-town calls are also available with a travel charge.",
+      "Same or next-day visits across Ottawa and Gatineau; out-of-town calls available with a travel fee.",
   },
   {
     id: "online-inshop",
     title: "Online & In-Shop Support",
     description:
-      "Reduced rates for remote troubleshooting sessions and scheduled drop-off repairs at 13 Whitehill Ave in Nepean (appointment only).",
+      "Reduced rates for remote support and scheduled drop-offs at 13 Whitehill Ave, Nepean.",
   },
 ] as const;
 
