@@ -4,18 +4,18 @@ import { CopyrightYear } from "@/components/CopyrightYear";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-900 text-slate-300 pb-24 md:pb-12">
+    <footer className="border-t border-slate-200 bg-[#0B1F3A] text-slate-300 pb-24 md:pb-12">
       <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand & Summary */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-700 text-sm font-extrabold tracking-tight text-white">
+              <span className="flex h-9 w-11 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white/10 text-sm font-extrabold tracking-wide text-white">
                 {BUSINESS.shortMark}
               </span>
               <div>
                 <p className="text-base font-bold text-white">{BUSINESS.name}</p>
-                <p className="text-xs font-medium text-blue-300">
+                <p className="text-xs font-medium text-slate-300">
                   {BUSINESS.partnerBadge}
                 </p>
               </div>
@@ -34,19 +34,19 @@ export function Footer() {
             <ul className="space-y-2.5">
               <li className="flex items-start gap-2.5">
                 <Phone
-                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
                   aria-hidden="true"
                 />
                 <a
                   href={BUSINESS.phoneHref}
-                  className="font-semibold text-white transition-colors hover:text-blue-300"
+                  className="font-semibold text-white transition-colors hover:text-slate-200"
                 >
                   {BUSINESS.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail
-                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
                   aria-hidden="true"
                 />
                 <a
@@ -58,7 +58,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
                   aria-hidden="true"
                 />
                 <div>
@@ -81,7 +81,7 @@ export function Footer() {
                 {BUSINESS.hours.map((row) => (
                   <li key={row.days} className="flex items-start gap-2">
                     <Clock
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400"
                       aria-hidden="true"
                     />
                     <span>
@@ -121,7 +121,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>
             &copy; <CopyrightYear /> {BUSINESS.name}. All rights reserved.
           </p>

@@ -8,7 +8,7 @@ export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-xs">
+    <div className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
       {FAQS.map((item, idx) => {
         const isOpen = openIndex === idx;
         const panelId = `faq-panel-${idx}`;
@@ -22,14 +22,14 @@ export function FaqAccordion() {
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left transition-colors hover:bg-slate-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-700 sm:px-6 sm:py-5"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F4F5F7]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B1F3A] sm:px-6 sm:py-4.5"
             >
-              <span className="text-base font-semibold text-slate-900">
+              <span className="text-[15px] font-semibold text-[#0B1F3A] sm:text-base">
                 {item.question}
               </span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 ${
-                  isOpen ? "rotate-180 text-blue-700" : ""
+                className={`h-4.5 w-4.5 shrink-0 text-slate-500 transition-transform duration-200 ${
+                  isOpen ? "rotate-180 text-[#0B1F3A]" : ""
                 }`}
                 aria-hidden="true"
               />
@@ -42,7 +42,7 @@ export function FaqAccordion() {
               hidden={!isOpen}
               className="px-5 pb-5 sm:px-6"
             >
-              <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
                 {item.answer}
               </p>
             </div>

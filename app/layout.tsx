@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth antialiased`}>
-      <body className="min-h-screen bg-slate-50 text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+      <body className="min-h-screen bg-[#F4F5F7] text-[#0B1F3A] selection:bg-slate-200 selection:text-[#0B1F3A]">
         {children}
       </body>
     </html>

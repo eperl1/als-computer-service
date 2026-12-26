@@ -87,39 +87,40 @@ export function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8"
+        className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-6 sm:p-7"
       >
         <div className="flex items-start gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-            <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-          </div>
+          <CheckCircle2
+            className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+            aria-hidden="true"
+          />
           <div className="space-y-3">
-            <h3 className="text-lg font-bold text-slate-900">
+            <h3 className="text-lg font-bold text-[#0B1F3A]">
               {IS_PREVIEW ? "Request Preview Received" : "Service Request Sent"}
             </h3>
             {IS_PREVIEW ? (
-              <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
-                <strong className="font-semibold text-slate-900">
+              <p className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                <strong className="font-semibold text-[#0B1F3A]">
                   Preview Mode:
                 </strong>{" "}
                 On the live site, this request goes directly to{" "}
                 <a
                   href={BUSINESS.emailHref}
-                  className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-2 hover:text-blue-800"
+                  className="font-semibold text-[#1E4068] underline decoration-slate-300 underline-offset-2 hover:text-[#0B1F3A]"
                 >
                   {BUSINESS.email}
                 </a>
                 .
               </p>
             ) : (
-              <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
+              <p className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                 Thank you, {form.name}. Your request has been received and we will
                 follow up shortly.
               </p>
             )}
 
-            <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
-              <p className="font-semibold text-slate-900 mb-1.5">Request Summary</p>
+            <div className="rounded-md border border-slate-200 bg-white p-4 text-sm text-slate-600">
+              <p className="mb-1.5 font-semibold text-[#0B1F3A]">Request Summary</p>
               <ul className="space-y-1">
                 <li>
                   <span className="text-slate-500">Name:</span> {form.name}
@@ -141,13 +142,13 @@ export function ContactForm() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+                className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
               >
                 Send Another Request
               </button>
               <a
                 href={BUSINESS.phoneHref}
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+                className="inline-flex items-center gap-2 rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#163257]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call {BUSINESS.phoneDisplay}
@@ -163,7 +164,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+      className="rounded-lg border border-slate-200 bg-white p-6 sm:p-7"
     >
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {/* Name */}
@@ -187,10 +188,10 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-700/20 ${
+            className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20 ${
               errors.name
                 ? "border-red-400 focus:border-red-500"
-                : "border-slate-300 focus:border-blue-700"
+                : "border-slate-300 focus:border-[#0B1F3A]"
             }`}
           />
           {errors.name && (
@@ -225,10 +226,10 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.contact)}
             aria-describedby={errors.contact ? "contact-info-error" : undefined}
-            className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-700/20 ${
+            className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20 ${
               errors.contact
                 ? "border-red-400 focus:border-red-500"
-                : "border-slate-300 focus:border-blue-700"
+                : "border-slate-300 focus:border-[#0B1F3A]"
             }`}
           />
           {errors.contact && (
@@ -257,7 +258,7 @@ export function ContactForm() {
             onChange={(e) =>
               setForm((prev) => ({ ...prev, serviceType: e.target.value }))
             }
-            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
+            className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20"
           >
             {SERVICE_TYPES.map((type) => (
               <option key={type} value={type}>
@@ -282,7 +283,7 @@ export function ContactForm() {
             onChange={(e) =>
               setForm((prev) => ({ ...prev, preferredOption: e.target.value }))
             }
-            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
+            className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20"
           >
             {PREFERRED_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -314,10 +315,10 @@ export function ContactForm() {
           }}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-700/20 ${
+          className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E4068]/20 ${
             errors.message
               ? "border-red-400 focus:border-red-500"
-              : "border-slate-300 focus:border-blue-700"
+              : "border-slate-300 focus:border-[#0B1F3A]"
           }`}
         />
         {errors.message && (
@@ -334,7 +335,7 @@ export function ContactForm() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#163257] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-2"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           Request Service Call
@@ -345,7 +346,7 @@ export function ContactForm() {
           Or email{" "}
           <a
             href={BUSINESS.emailHref}
-            className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-blue-700"
+            className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-[#0B1F3A]"
           >
             {BUSINESS.email}
           </a>
