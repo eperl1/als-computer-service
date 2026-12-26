@@ -1,4 +1,4 @@
-export const IS_PREVIEW = true;
+export const IS_PREVIEW = false;
 
 export const BUSINESS = {
   name: "ALS Computer Service",

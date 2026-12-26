@@ -57,7 +57,7 @@ export default function HomePage() {
       <main className="flex-1">
         {/* 3. Hero Section */}
         <section className="border-b border-slate-200 bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:py-14">
+          <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-11 lg:py-12">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
               {/* Left Column: Direct & Grounded */}
               <div className="lg:col-span-7">
@@ -122,74 +122,92 @@ export default function HomePage() {
 
               {/* Right Column: Grounded Navy Dispatch Panel */}
               <div className="lg:col-span-5">
-                <div className="dispatch-grid rounded-lg border border-[#1A355B] bg-[#0B1F3A] p-5 text-white sm:p-6">
-                  <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
-                        Quick Service Info
-                      </p>
-                      <h2 className="mt-0.5 text-base font-bold text-white">
-                        Ottawa &amp; Nepean Dispatch
-                      </h2>
+                <div className="dispatch-grid overflow-hidden rounded-lg border border-[#1A355B] bg-[#0B1F3A] text-white">
+                  <div className="p-5 sm:p-6">
+                    <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
+                          Quick Service Info
+                        </p>
+                        <h2 className="mt-0.5 text-base font-bold text-white">
+                          Ottawa &amp; Nepean Dispatch
+                        </h2>
+                      </div>
+                      <span className="rounded-sm border border-white/20 bg-white/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-200">
+                        {BUSINESS.partnerBadge}
+                      </span>
                     </div>
-                    <span className="border border-white/20 bg-white/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-200 rounded-sm">
-                      {BUSINESS.partnerBadge}
-                    </span>
-                  </div>
 
-                  <dl className="mt-1 divide-y divide-white/10 text-sm">
-                    <div className="flex items-center justify-between gap-4 py-2.5">
-                      <dt className="text-slate-300">Direct Phone</dt>
-                      <dd>
+                    <dl className="mt-1 divide-y divide-white/10 text-sm">
+                      <div className="py-1">
                         <a
                           href={BUSINESS.phoneHref}
-                          className="font-bold text-white hover:underline"
+                          className="group -mx-2 flex items-center justify-between gap-4 rounded-sm px-2 py-1.5 transition-colors hover:bg-white/[0.07]"
                         >
-                          {BUSINESS.phoneDisplay}
+                          <dt className="flex items-center gap-2 text-slate-300 group-hover:text-white">
+                            <Phone className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-white" aria-hidden="true" />
+                            Direct Phone
+                          </dt>
+                          <dd className="font-bold text-white underline decoration-white/30 underline-offset-4 group-hover:decoration-white">
+                            {BUSINESS.phoneDisplay}
+                          </dd>
                         </a>
-                      </dd>
-                    </div>
+                      </div>
 
-                    <div className="flex items-center justify-between gap-4 py-2.5">
-                      <dt className="text-slate-300">Service Area</dt>
-                      <dd className="text-right font-medium text-white">
-                        Ottawa, Nepean &amp; Gatineau
-                      </dd>
-                    </div>
+                      <div className="flex items-center justify-between gap-4 py-2.5">
+                        <dt className="text-slate-300">Service Area</dt>
+                        <dd className="text-right font-medium text-white">
+                          Ottawa, Nepean &amp; Gatineau
+                        </dd>
+                      </div>
 
-                    <div className="flex items-center justify-between gap-4 py-2.5">
-                      <dt className="text-slate-300">Booking</dt>
-                      <dd className="text-right font-medium text-white">
-                        Same or Next-Day
-                      </dd>
-                    </div>
+                      <div className="flex items-center justify-between gap-4 py-2.5">
+                        <dt className="text-slate-300">Booking</dt>
+                        <dd className="text-right font-medium text-white">
+                          Same or Next-Day
+                        </dd>
+                      </div>
 
-                    <div className="flex items-center justify-between gap-4 py-2.5">
-                      <dt className="text-slate-300">On-Site Calls</dt>
-                      <dd className="text-right font-medium text-white">
-                        1-Hr Min • Most Under 1 Hr
-                      </dd>
-                    </div>
+                      <div className="flex items-center justify-between gap-4 py-2.5">
+                        <dt className="text-slate-300">On-Site Calls</dt>
+                        <dd className="text-right font-medium text-white">
+                          1-Hr Min • Most Under 1 Hr
+                        </dd>
+                      </div>
 
-                    <div className="flex items-center justify-between gap-4 py-2.5">
-                      <dt className="text-slate-300">In-Shop Drop-Off</dt>
-                      <dd className="text-right font-medium text-white">
-                        By Appointment Only
-                      </dd>
-                    </div>
+                      <div className="flex items-center justify-between gap-4 py-2.5">
+                        <dt className="text-slate-300">In-Shop Drop-Off</dt>
+                        <dd className="text-right font-medium text-white">
+                          By Appointment Only
+                        </dd>
+                      </div>
 
-                    <div className="flex items-center justify-between gap-4 pt-2.5">
-                      <dt className="text-slate-300">Email</dt>
-                      <dd className="min-w-0 text-right">
+                      <div className="pt-1">
                         <a
                           href={BUSINESS.emailHref}
-                          className="block truncate font-medium text-slate-200 hover:text-white hover:underline"
+                          className="group -mx-2 flex items-center justify-between gap-4 rounded-sm px-2 py-1.5 transition-colors hover:bg-white/[0.07]"
                         >
-                          {BUSINESS.email}
+                          <dt className="flex shrink-0 items-center gap-2 text-slate-300 group-hover:text-white">
+                            <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-white" aria-hidden="true" />
+                            Email
+                          </dt>
+                          <dd className="min-w-0 text-right">
+                            <span className="block truncate font-medium text-slate-200 underline decoration-white/25 underline-offset-4 group-hover:text-white group-hover:decoration-white">
+                              {BUSINESS.email}
+                            </span>
+                          </dd>
                         </a>
-                      </dd>
-                    </div>
-                  </dl>
+                      </div>
+                    </dl>
+                  </div>
+
+                  {/* Clean Bottom Strip */}
+                  <div className="flex items-center justify-between border-t border-white/15 bg-black/20 px-5 py-2.5 text-xs font-medium text-slate-300 sm:px-6">
+                    <span>Open 7 Days • Serving Ottawa Since 1995+</span>
+                    <span className="hidden text-[11px] text-slate-400 sm:inline">
+                      Nepean, ON
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
